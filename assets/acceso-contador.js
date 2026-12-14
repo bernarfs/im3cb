@@ -9,7 +9,8 @@
     "termodinamica-2026.html": "TERMODINAMICA",
     "diseno-2.html": "DISENO2",
     "probabilidad-estadistica.html": "PROBABILIDAD",
-    "circuitos-hidraulicos-neumaticos.html": "HIDRAULICA"
+    "circuitos-hidraulicos-neumaticos.html": "HIDRAULICA",
+    "vibraciones-mecanicas.html": "VIBRACIONES"
   };
 
   const archivo = location.pathname.split("/").pop() || "";
@@ -20,6 +21,7 @@
     const limpio = String(valor || "").trim().toUpperCase().normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "").replace(/[^A-Z0-9]/g, "");
     const alias = {
+      VIBRACIONESMECANICAS: "VIBRACIONES",
       CIRCUITOSHIDRAULICOSYNEUMATICOS: "HIDRAULICA",
       CIRCUITOSHIDRAULICOSNEUMATICOS: "HIDRAULICA",
       CIRCUITOSHIDRAULICOS: "HIDRAULICA",

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Curso IM3CB de Vibraciones Mecánicas: cinco unidades, diagnóstico y laboratorio de resonancia.">
+<title>Vibraciones Mecánicas · IM3CB</title>
+<link rel="stylesheet" href="assets/acceso-contador.css?v=20260903-1">
+<style>
+:root{color-scheme:dark;--base:#061121;--card:#0c1c31;--line:#2a4a66;--ink:#f0f7ff;--muted:#bbcee0;--cyan:#74e3ff;--amber:#ffbd6b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#163856,transparent 32rem),var(--base);color:var(--ink);font:1rem/1.58 system-ui,sans-serif}
+a{color:var(--cyan)}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+header,main,footer{width:min(1120px,92%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:1rem 0;gap:1rem}header strong{letter-spacing:.12em}header a{text-decoration:none}main{padding-bottom:2rem}
+.hero{border:1px solid var(--line);border-radius:26px;min-height:390px;display:grid;align-content:center;padding:clamp(1.25rem,5vw,4rem);background:linear-gradient(90deg,#061121f5 10%,#061121e0 38%,#06112128 96%),url('assets/cursos/vibraciones-mecanicas-portada.svg') center/cover}
+.hero p{max-width:39ch;font-size:1.12rem;color:var(--muted);margin:.6rem 0 1rem}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.35rem,6vw,4.7rem);line-height:1.02;letter-spacing:-.035em;max-width:13ch}h2{font-size:clamp(1.55rem,3vw,2.3rem);line-height:1.15;margin-bottom:.65rem}h3{font-size:1.04rem;color:var(--cyan)}
+.eyebrow{font-size:.875rem;font-weight:800;letter-spacing:.1em;color:var(--cyan);margin-bottom:.65rem}.links,.tags{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.85rem}.links a,.tags span{padding:.4rem .7rem;border:1px solid #3b6a8b;border-radius:8px;background:#102c45;font-size:.9rem}.links a{text-decoration:none;font-weight:700}.panel,details.unit{background:var(--card);border:1px solid var(--line);border-radius:16px}.panel{padding:clamp(1rem,3vw,1.7rem);margin-top:1.15rem}.panel>p,.intro,.topic p,.practice,fieldset p{color:var(--muted)}section[id]{scroll-margin-top:1rem}.unit{margin-top:.7rem}.unit summary{cursor:pointer;padding:.85rem 1rem;font-weight:800}.unit[open] summary{border-bottom:1px solid var(--line)}.unitBody{padding:1rem}.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:.75rem}.topic{background:#10253e;border:1px solid #284b6b;border-radius:10px;padding:.72rem}.practice,.callout{margin-top:.85rem;border-left:3px solid var(--amber);padding:.5rem .75rem;background:#172638}.formula{font-family:Cambria,serif;font-size:1.12rem;color:var(--ink)}
+.labgrid{margin-top:.85rem;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:1rem}.labgrid label{display:block;margin-top:.55rem;font-weight:700}.labgrid input{width:100%;accent-color:var(--cyan)}.labgrid svg{display:block;width:100%;height:auto;background:#081626;border-radius:10px}.rvalue{color:var(--cyan)}.labgrid figcaption,.chartnote{color:var(--muted);font-size:.91rem}.labgrid figure{margin:0}fieldset{margin:.75rem 0;border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem}legend{padding:0 .25rem;font-weight:750}fieldset label{display:block;padding:.22rem 0}.quiz-controls{display:flex;gap:.7rem;flex-wrap:wrap}button{font:inherit;padding:.45rem .8rem;color:var(--ink);background:#154965;border:1px solid #397699;border-radius:8px;cursor:pointer;font-weight:700}button[type=reset]{background:transparent}#resultado{margin:.7rem 0;color:var(--cyan);font-weight:750}footer{border-top:1px solid var(--line);color:var(--muted);padding:1rem 0 2rem}
+@media(max-width:660px){.topics,.labgrid{grid-template-columns:1fr}.hero{min-height:340px;background-position:60% center}}
+</style>
+</head>
+<body>
+<header><strong>IM3CB</strong><a href="index.html#cursos">Volver al catálogo</a></header>
+<main>
+  <section class="hero" aria-labelledby="titulo">
+    <div class="eyebrow">INGENIERÍA MECÁNICA Y MECATRÓNICA</div>
+    <h1 id="titulo">Vibraciones Mecánicas</h1>
+    <p>Del movimiento oscilatorio al análisis de resonancia, el balanceo de rotores y los modos de vibración.</p>
+    <div class="tags"><span>AED-1067</span><span>5 unidades</span><span>Laboratorio de simulación</span></div>
+    <nav class="links" aria-label="Secciones del curso"><a href="#temario">Temario</a><a href="#laboratorio">Laboratorio</a><a href="#diagnostico">Diagnóstico</a></nav>
+  </section>
+
+  <section class="panel" aria-labelledby="objetivo"><h2 id="objetivo">Objetivo del curso</h2>
+    <p>Formular modelos de sistemas vibratorios, calcular su respuesta libre y forzada e interpretar resultados para proponer medidas de aislamiento o balanceo. Antes de iniciar, repasa dinámica, ecuaciones diferenciales y números complejos.</p>
+  </section>
+
+  <section class="panel" id="temario"><h2>Temario del curso</h2>
+    <details class="unit" open><summary>1. Cinemática de la vibración</summary><div class="unitBody">
+      <p class="intro">Describe una oscilación y distingue la señal en el tiempo de sus componentes en frecuencia.</p>
+      <div class="topics">
+        <article class="topic"><h3>1.1 Grados de libertad</h3><p>Identifica las coordenadas independientes necesarias para describir el movimiento.</p></article>
+        <article class="topic"><h3>1.2 Movimiento armónico y su representación</h3><p>Relaciona amplitud, fase, frecuencia, periodo, velocidad y aceleración.</p><p><b>1.2.1</b> Uso de fasores para la suma, resta, multiplicación y división.</p></article>
+        <article class="topic"><h3>1.3 Serie de Fourier</h3><p>Descompón una señal periódica en armónicos.</p><ul><li>1.3.1 Método analítico</li><li>1.3.2 Método analítico</li><li>1.3.3 Método numérico</li></ul><p>El temario de referencia repite el título «Método analítico».</p></article>
+        <article class="topic"><h3>1.4 Aplicación del análisis armónico</h3><p>Reconstruye señales usando su componente fundamental y armónicos.</p></article>
+        <article class="topic"><h3>1.5 Análisis espectral en el dominio del tiempo y la frecuencia</h3><p>Interpreta los picos del espectro y relaciónalos con la señal temporal.</p></article>
+      </div>
+      <p class="practice"><b>Actividad:</b> grafica una señal de 10 Hz más su segundo armónico. Identifica el periodo de la señal compuesta y las frecuencias que aparecerían en el espectro.</p>
+    </div></details>
+    <details class="unit"><summary>2. Vibraciones libres de sistemas de un grado de libertad</summary><div class="unitBody">
+      <p class="intro">Modela una oscilación tras una perturbación inicial, sin excitación externa sostenida.</p>
+      <div class="topics">
+        <article class="topic"><h3>2.1 Relaciones constitutivas del resorte, la inercia y el amortiguador</h3><p>Distingue el aporte de rigidez, masa y disipación al modelo.</p></article>
+        <article class="topic"><h3>2.2 Método de las fuerzas</h3><p>Obtén la ecuación de movimiento mediante el diagrama de cuerpo libre.</p></article>
+        <article class="topic"><h3>2.3 Método de la energía en sistemas sin amortiguamiento</h3><p>Relaciona energía cinética y potencial para determinar la frecuencia natural.</p></article>
+        <article class="topic"><h3>2.4 Masa efectiva</h3><p>Representa la inercia equivalente respecto a la coordenada elegida.</p></article>
+        <article class="topic"><h3>2.5 Amortiguamiento viscoso</h3><p>Compara respuestas subamortiguada, crítica y sobreamortiguada.</p></article>
+      </div>
+      <p class="practice"><b>Actividad:</b> compara dos modelos masa-resorte con igual rigidez y masas distintas. Predice cuál oscila más rápido y justifica con <span class="formula">ω<sub>n</sub> = √(k/m)</span>.</p>
+    </div></details>
+    <details class="unit"><summary>3. Vibraciones de un grado de libertad con excitación armónica</summary><div class="unitBody">
+      <p class="intro">Estudia la respuesta estacionaria y cómo cambia cuando la excitación se acerca a la frecuencia natural.</p>
+      <div class="topics">
+        <article class="topic"><h3>3.1 Fuerza armónica externa</h3><p>Relaciona amplitud, fase, razón de frecuencias y resonancia.</p></article>
+        <article class="topic"><h3>3.2 Desbalanceo rotatorio y cabeceo de flechas rotatorias y elementos rotativos</h3><p>Identifica excitaciones ligadas a la rotación y distingue sus efectos.</p></article>
+        <article class="topic"><h3>3.3 Excitación armónica en la base</h3><p>Distingue entre desplazar el apoyo y aplicar una fuerza directa a la masa.</p></article>
+        <article class="topic"><h3>3.4 Aislamiento de la vibración</h3><p>Interpreta la transmisibilidad según el modelo y las condiciones de excitación.</p></article>
+        <article class="topic"><h3>3.5 Instrumentos de medición de vibración</h3><p>Relaciona desplazamiento, velocidad y aceleración con el sensor y las unidades apropiadas.</p></article>
+      </div>
+      <p class="practice"><b>Práctica:</b> usa el <a href="#laboratorio">laboratorio de resonancia</a> y compara dos niveles de amortiguamiento.</p>
+    </div></details>
+    <details class="unit"><summary>4. Balanceo de rotores y elementos rotativos</summary><div class="unitBody">
+      <p class="intro">Distingue el diagnóstico de desbalance de la decisión de corregirlo en uno o dos planos.</p>
+      <div class="topics">
+        <article class="topic"><h3>4.1 Desbalance, rotor rígido, rotor flexible y tolerancia</h3><p>Reconoce cuándo la deformación del rotor afecta el análisis.</p></article>
+        <article class="topic"><h3>4.2 Balanceo estático</h3><p>Representa la corrección mediante magnitud, radio y posición angular.</p></article>
+        <article class="topic"><h3>4.3 Balanceo dinámico en uno y dos planos</h3><p>Interpreta mediciones y masas de prueba mediante coeficientes de influencia.</p></article>
+        <article class="topic"><h3>4.4 Tolerancia de desbalance</h3><p>Compara el desbalance residual con el límite aplicable al caso.</p></article>
+      </div>
+      <p class="practice"><b>Actividad:</b> en un modelo de rotor rígido, representa dos masas en radios distintos y propone una corrección vectorial en un plano.</p>
+    </div></details>
+    <details class="unit"><summary>5. Sistemas de varios grados de libertad</summary><div class="unitBody">
+      <p class="intro">Pasa de una coordenada a un modelo matricial e interpreta las formas modales.</p>
+      <div class="topics">
+        <article class="topic"><h3>5.1 Modos normales de un sistema de dos grados de libertad</h3><p>Identifica frecuencias naturales y formas modales.</p></article>
+        <article class="topic"><h3>5.2 Acoplamiento de coordenadas</h3><p>Interpreta los términos cruzados de las ecuaciones.</p></article>
+        <article class="topic"><h3>5.3 Propiedades ortogonales</h3><p>Relaciona los modos con las matrices de masa y rigidez.</p></article>
+        <article class="topic"><h3>5.4 Matriz modal</h3><p>Organiza los modos por columnas y transforma a coordenadas modales.</p></article>
+        <article class="topic"><h3>5.5 Vibración libre</h3><p>Describe la superposición de modos a partir de condiciones iniciales.</p></article>
+        <article class="topic"><h3>5.6 Vibración forzada y absorción de vibraciones</h3><p>Compara la respuesta del sistema principal con y sin absorbedor.</p></article>
+      </div>
+      <p class="practice"><b>Actividad:</b> dibuja los modos en fase y en oposición de fase de un sistema simétrico de dos masas acopladas.</p>
+    </div></details>
+  </section>
+
+  <section class="panel" id="laboratorio"><h2>Laboratorio de resonancia</h2>
+    <p>Explora un sistema lineal de un grado de libertad sometido a una fuerza sinusoidal. La gráfica muestra la respuesta en amplitud, normalizada respecto al desplazamiento estático.</p>
+    <p class="formula" aria-label="Ecuación de movimiento: m por aceleración más c por velocidad más k por desplazamiento igual a fuerza sinusoidal.">m·x″ + c·x′ + k·x = F₀ cos(ωt)</p>
+    <div class="labgrid">
+      <div>
+        <label for="ratio">Razón de frecuencias r = ω/ωₙ <output id="ratio-val" class="rvalue" for="ratio">1.00</output></label><input id="ratio" type="range" min="0" max="3" step=".01" value="1">
+        <label for="damping">Amortiguamiento ζ <output id="damping-val" class="rvalue" for="damping">0.10</output></label><input id="damping" type="range" min=".04" max=".60" step=".01" value=".10">
+        <p>Amplificación <strong id="amplification" class="rvalue" role="status">5.00</strong></p>
+        <p class="chartnote">Un valor de 5 significa cinco veces el desplazamiento estático F₀/k.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 540 265" role="img" aria-labelledby="plot-title plot-desc">
+          <title id="plot-title">Amplificación frente a razón de frecuencias</title>
+          <desc id="plot-desc">La curva y el punto indican la amplificación estacionaria para los valores seleccionados.</desc>
+          <path d="M55 30V218H515 M55 155H515 M55 92H515 M208 30V218 M362 30V218" stroke="#60768f" opacity=".5" fill="none"/>
+          <g fill="#c3d6ed" font-family="system-ui" font-size="14"><text x="25" y="222">0</text><text x="25" y="160">5</text><text x="18" y="96">10</text><text x="18" y="35">15</text><text x="51" y="239">0</text><text x="204" y="239">1</text><text x="357" y="239">2</text><text x="510" y="239">3</text><text x="202" y="257">Razón de frecuencias r</text><text x="56" y="21">Amplificación</text></g>
+          <path id="curve" stroke="#74e3ff" stroke-width="3" fill="none"/><circle id="marker" r="6" fill="#ffbd6b"/>
+        </svg>
+        <figcaption>La curva representa la amplitud estacionaria; no es una traza de desplazamiento contra tiempo.</figcaption>
+      </figure>
+    </div>
+    <p class="practice"><b>Reto:</b> registra la amplificación en r = 0.5, 1 y 2 para ζ = 0.10 y 0.30. Explica qué ocurre cerca de r = 1 al aumentar el amortiguamiento.</p>
+    <noscript><p>Activa JavaScript para mover los controles del laboratorio.</p></noscript>
+  </section>
+
+  <section class="panel" id="diagnostico"><h2>Diagnóstico de entrada</h2>
+    <p>Autoevaluación: se corrige en esta página; no registra calificaciones ni envía tus respuestas.</p>
+    <form id="quiz">
+      <fieldset><legend>1. ¿Qué determina los grados de libertad?</legend><label><input type="radio" name="q1" value="a" required> La cantidad de resortes.</label><label><input type="radio" name="q1" value="b"> La cantidad de coordenadas independientes.</label></fieldset>
+      <fieldset><legend>2. Una señal de 20 Hz tiene un periodo de...</legend><label><input type="radio" name="q2" value="a" required> 0.05 s.</label><label><input type="radio" name="q2" value="b"> 20 s.</label></fieldset>
+      <fieldset><legend>3. Si se duplica la masa y la rigidez no cambia, la frecuencia natural...</legend><label><input type="radio" name="q3" value="a" required> Aumenta.</label><label><input type="radio" name="q3" value="b"> Disminuye.</label></fieldset>
+      <fieldset><legend>4. Con amortiguamiento bajo, ¿cuándo es mayor la amplificación?</legend><label><input type="radio" name="q4" value="a" required> Cerca de la frecuencia natural.</label><label><input type="radio" name="q4" value="b"> A frecuencias de excitación muy altas.</label></fieldset>
+      <fieldset><legend>5. Una forma modal describe...</legend><label><input type="radio" name="q5" value="a" required> La velocidad del rotor.</label><label><input type="radio" name="q5" value="b"> El movimiento relativo de las coordenadas en un modo.</label></fieldset>
+      <div class="quiz-controls"><button type="submit">Revisar respuestas</button><button type="reset">Reiniciar</button></div>
+      <p id="resultado" role="status"></p><ol id="feedback"></ol>
+    </form>
+    <noscript><p>Activa JavaScript para revisar tus respuestas.</p></noscript>
+  </section>
+
+  <section class="panel" aria-labelledby="fuentes"><h2 id="fuentes">Material de consulta</h2><ul>
+    <li><a href="https://www.merida.tecnm.mx/wp-content/uploads/2024/11/AE067-Vibraciones-Mecanicas.pdf">TecNM · Programa de Vibraciones Mecánicas (AED-1067)</a>.</li>
+    <li><a href="https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/mechanical-vibration/">MIT OpenCourseWare · Mechanical Vibration</a>: modelos, oscilación y amortiguamiento.</li>
+  </ul></section>
+</main>
+<footer>IM3CB · Vibraciones Mecánicas</footer>
+<script src="assets/cursos/vibraciones-mecanicas.js"></script>
+<script src="assets/acceso-contador.js?v=20261214-1"></script>
+</body>
+</html>

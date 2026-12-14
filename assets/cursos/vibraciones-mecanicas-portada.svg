@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520">
+ <title>Modelo masa-resorte-amortiguador y señal vibratoria</title>
+ <defs>
+  <radialGradient id="bg" cx=".76" cy=".47" r=".80"><stop stop-color="#175574"/><stop offset="1" stop-color="#061222"/></radialGradient>
+  <pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse"><path d="M0 35V0H35" fill="none" stroke="#76dafa" opacity=".12"/></pattern>
+ </defs>
+ <path fill="url(#bg)" d="M0 0h1120v520H0z"/>
+ <path fill="url(#grid)" d="M0 0h1120v520H0z"/>
+ <path d="M0 312Q45 178 90 312T180 312T270 312T360 312T450 312T540 312T630 312T720 312T810 312T900 312T990 312T1080 312" fill="none" stroke="#5adeff" stroke-width="5" opacity=".36"/>
+ <g transform="translate(735 120)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-24 0H250M-10 0l16-16M25 0l16-16M60 0l16-16M95 0l16-16M130 0l16-16M165 0l16-16M200 0l16-16M235 0l16-16" stroke="#a0d7ea" stroke-width="3"/>
+  <path d="M40 0v38l-20 12 40 18-40 18 40 18-40 18 40 18-20 12v43" stroke="#60e2ff" stroke-width="7"/>
+  <path d="M176 0v80m-24 0h48m-26 0v45m-36-26v48h74V99m-37 48v48" stroke="#ffc16a" stroke-width="7"/>
+  <rect x="-5" y="195" width="232" height="91" rx="15" fill="#0a314b" stroke="#a0e8ff" stroke-width="4"/>
+  <text x="107" y="253" text-anchor="middle" fill="#d9f7ff" font-size="38" font-family="sans-serif">m</text>
+ </g>
+</svg>
