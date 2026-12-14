@@ -1178,6 +1178,7 @@
     </div>
 
 
+    <p id="catalogo-semestre-vacio" hidden>No hay cursos activos para este semestre.</p>
     <div class="grid-cursos">
 
       <!-- ANÁLISIS DE FLUIDOS -->
@@ -1206,7 +1207,7 @@
 </div>
   <div class="curso-contenido">
 
-    <h3>Análisis de Fluidos</h3>
+    <h3 data-catalogo-curso="FLUIDOS">Análisis de Fluidos</h3>
 
     <p>
       Fundamentos de mecánica de fluidos,
@@ -1240,7 +1241,7 @@
           <div class="titulo-sobre-imagen"><small>IM3CB</small><strong>INSTRUMENTACIÓN</strong></div>
         </div>
         <div class="curso-contenido">
-          <h3>Instrumentación</h3>
+          <h3 data-catalogo-curso="INSTRUMENTACION">Instrumentación</h3>
           <p>Selecciona y aplica instrumentos para medir y controlar variables físicas en procesos industriales.</p>
           <button class="boton-curso boton-acceso" onclick="abrirCursoConAsistencia('INSTRUMENTACION','instrumentacion.html')">🔐 Explorar curso →</button>
         </div>
@@ -1255,7 +1256,7 @@
           <div class="titulo-sobre-imagen"><small>IM3CB</small><strong>TERMODINÁMICA</strong></div>
         </div>
         <div class="curso-contenido">
-          <h3>Termodinámica</h3>
+          <h3 data-catalogo-curso="TERMODINAMICA">Termodinámica</h3>
           <p>Comprende los principios de la energía, los aplica al análisis de procesos termodinámicos y promueve su uso responsable.</p>
           <button class="boton-curso boton-acceso" onclick="abrirCursoConAsistencia('TERMODINAMICA','termodinamica-2026.html')">🔐 Explorar curso →</button>
         </div>
@@ -1270,7 +1271,7 @@
           <div class="titulo-sobre-imagen"><small>IM3CB</small><strong>DISEÑO 2</strong></div>
         </div>
         <div class="curso-contenido">
-          <h3>Diseño 2</h3>
+          <h3 data-catalogo-curso="DISENO2">Diseño 2</h3>
           <p>Analiza, calcula, selecciona e integra elementos mecánicos para diseñar máquinas, equipos y sistemas.</p>
           <button class="boton-curso boton-acceso" onclick="abrirCursoConAsistencia('DISENO2','diseno-2.html')">🔐 Explorar curso →</button>
         </div>
@@ -1285,7 +1286,7 @@
           <div class="titulo-sobre-imagen"><small>IM3CB</small><strong>PROBABILIDAD Y ESTADÍSTICA</strong></div>
         </div>
         <div class="curso-contenido">
-          <h3>Probabilidad y Estadística</h3>
+          <h3 data-catalogo-curso="PROBABILIDAD">Probabilidad y Estadística</h3>
           <p>Analiza datos, incertidumbre y fenómenos aleatorios para fundamentar decisiones de ingeniería.</p>
           <button class="boton-curso boton-acceso" onclick="abrirCursoConAsistencia('PROBABILIDAD','probabilidad-estadistica.html')">🔐 Explorar curso →</button>
         </div>
@@ -1300,7 +1301,7 @@
           <div class="titulo-sobre-imagen"><small>IM3CB</small><strong>CIRCUITOS HIDRÁULICOS Y NEUMÁTICOS</strong></div>
         </div>
         <div class="curso-contenido">
-          <h3>Circuitos Hidráulicos y Neumáticos</h3>
+          <h3 data-catalogo-curso="HIDRAULICA">Circuitos Hidráulicos y Neumáticos</h3>
           <p>Diseña y analiza sistemas de potencia fluida mediante componentes hidráulicos y neumáticos.</p>
           <button class="boton-curso boton-acceso" onclick="abrirCursoConAsistencia('HIDRAULICA','circuitos-hidraulicos-neumaticos.html')">🔐 Explorar curso →</button>
         </div>
@@ -1315,7 +1316,7 @@
           <div class="titulo-sobre-imagen"><small>IM3CB</small><strong>MANUFACTURA AUTOMATIZADA</strong></div>
         </div>
         <div class="curso-contenido">
-          <h3>Manufactura Automatizada</h3>
+          <h3 data-catalogo-curso="MANUFACTURA">Manufactura Automatizada</h3>
           <p>Integra sistemas CIM, manufactura esbelta, grupos tecnológicos, robótica, CNC y visión artificial.</p>
           <div class="curso-datos"><span>🏭 5 unidades</span><span>🤖 Automatización</span></div>
           <button class="boton-curso boton-acceso" onclick="abrirCursoConAsistencia('MANUFACTURA','manufactura-automatizada.html')">🔐 Explorar curso →</button>
@@ -1331,7 +1332,7 @@
           <div class="titulo-sobre-imagen"><small>IM3CB</small><strong>VIBRACIONES MECÁNICAS</strong></div>
         </div>
         <div class="curso-contenido">
-          <h3>Vibraciones Mecánicas</h3>
+          <h3 data-catalogo-curso="VIBRACIONES">Vibraciones Mecánicas</h3>
           <p>Modela oscilaciones, analiza la resonancia y aplica técnicas de medición y balanceo de rotores.</p>
           <div class="curso-datos"><span>5 unidades</span><span>Práctica interactiva</span></div>
           <button class="boton-curso boton-acceso" onclick="abrirCursoConAsistencia('VIBRACIONES','vibraciones-mecanicas.html')">🔐 Explorar curso</button>
@@ -1344,7 +1345,7 @@
 
   <div class="icono">📐 ✏️ 🖥️</div>
  
-  <h3>Dibujo Asistido por Computadora</h3>
+  <h3 data-catalogo-curso="CAD">Dibujo Asistido por Computadora</h3>
 
   <p>
     Desarrollar habilidades para elaborar e interpretar 
@@ -2142,5 +2143,7 @@ validarLlavePortal();
   </div>
   <iframe id="iframeAsistenteIM3CB" title="Chat con IM3CB IA" allow="clipboard-write"></iframe>
 </section>
+<style>#cursos .tarjeta.catalogo-curso-inactivo{display:none}</style>
+<script src="assets/catalogo-semestre.js" defer></script>
 </body>
 </html>

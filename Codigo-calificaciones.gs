@@ -6,11 +6,59 @@ function doGet(e) {
   return respuestaJSON_({ ok: true, sistema: "IM3CB_CALIFICACIONES", estado: "activo" });
 }
 
+const CURSOS_SEMESTRE = Object.freeze({
+  FLUIDOS: "Análisis de Fluidos",
+  INSTRUMENTACION: "Instrumentación",
+  TERMODINAMICA: "Termodinámica",
+  DISENO2: "Diseño 2",
+  PROBABILIDAD: "Probabilidad y Estadística",
+  HIDRAULICA: "Circuitos Hidráulicos y Neumáticos",
+  MANUFACTURA: "Manufactura Automatizada",
+  VIBRACIONES: "Vibraciones Mecánicas",
+  CAD: "Dibujo Asistido por Computadora"
+});
+
+function consultarCursosSemestre_() {
+  const texto = PropertiesService.getScriptProperties().getProperty("CATALOGO_SEMESTRE_ESTADO");
+  const estado = texto ? JSON.parse(texto) : {revision: 0, inactivos: []};
+  return {
+    ok: true,
+    revision: estado.revision,
+    cursos: Object.keys(CURSOS_SEMESTRE).map(function(id) {
+      return {id: id, nombre: CURSOS_SEMESTRE[id], activo: !estado.inactivos.includes(id)};
+    })
+  };
+}
+
+function guardarCursosSemestre_(data) {
+  const props = PropertiesService.getScriptProperties();
+  const clave = props.getProperty("CATALOGO_SEMESTRE_CLAVE") || "";
+  if (clave.length < 24) return {ok: false, mensaje: "Configura primero la clave privada del catálogo en Apps Script."};
+  if (typeof data.clave !== "string" || data.clave !== clave) return {ok: false, mensaje: "La clave del catálogo no es correcta."};
+  if (!Array.isArray(data.inactivos) || data.inactivos.length > Object.keys(CURSOS_SEMESTRE).length ||
+      data.inactivos.some(function(id) { return typeof id !== "string" || !Object.prototype.hasOwnProperty.call(CURSOS_SEMESTRE, id); }) ||
+      new Set(data.inactivos).size !== data.inactivos.length) {
+    return {ok: false, mensaje: "La selección contiene cursos no válidos."};
+  }
+  return conBloqueo_(function() {
+    const actual = consultarCursosSemestre_();
+    if (actual.revision !== data.revision) {
+      return {ok: false, mensaje: "Otro cambio se guardó antes. Actualiza la lista y vuelve a elegir los cursos."};
+    }
+    props.setProperty("CATALOGO_SEMESTRE_ESTADO", JSON.stringify({
+      revision: actual.revision + 1, inactivos: data.inactivos
+    }));
+    return consultarCursosSemestre_();
+  });
+}
+
 function doPost(e) {
   try {
     const data = JSON.parse((e && e.postData && e.postData.contents) || "{}");
     let resultado;
     switch (data.accion) {
+      case "consultar_cursos_semestre": resultado = consultarCursosSemestre_(); break;
+      case "guardar_cursos_semestre": resultado = guardarCursosSemestre_(data); break;
       case "iniciar_diagnostico": resultado = iniciarDiagnostico_(data); break;
       case "finalizar_diagnostico": resultado = finalizarDiagnostico_(data); break;
       case "abandonar_diagnostico": resultado = abandonarDiagnostico_(data); break;
